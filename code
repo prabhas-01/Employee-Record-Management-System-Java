@@ -1,0 +1,64 @@
+import java.util.*;
+public class EmployeeManagement {
+    public static void main(String[] args) {
+        Map<Integer, String> empMap = new HashMap<>();
+        List<String> empList = new ArrayList<>();
+        Set<Integer> empSet = new HashSet<>();
+        Scanner sc = new Scanner(System.in);
+        int choice;
+        do {
+            System.out.println("\n1. Add Employee");
+            System.out.println("2. Update Employee");
+            System.out.println("3. Delete Employee");
+            System.out.println("4. View Employees");
+            System.out.println("5. Exit");
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+            if (choice == 1) {
+                System.out.print("Enter Employee ID: ");
+                int id = sc.nextInt();
+                sc.nextLine();
+                System.out.print("Enter Employee Name: ");
+                String name = sc.nextLine();
+                empMap.put(id, name);
+                empList.add(name);
+                empSet.add(id);
+                System.out.println("Employee Added");
+            } else if (choice == 2) {
+                System.out.print("Enter Employee ID: ");
+                int id = sc.nextInt();
+                sc.nextLine();
+                if (empMap.containsKey(id)) {
+                    System.out.print("Enter New Name: ");
+                    String newName = sc.nextLine();
+                    empList.remove(empMap.get(id));
+                    empMap.put(id, newName);
+                    empList.add(newName);
+                    System.out.println("Employee Updated");
+                } else {
+                    System.out.println("Employee Not Found");
+                }
+            } else if (choice == 3) {
+                System.out.print("Enter Employee ID: ");
+                int id = sc.nextInt();
+                if (empMap.containsKey(id)) {
+                    empList.remove(empMap.get(id));
+                    empMap.remove(id);
+                    empSet.remove(id);
+                    System.out.println("Employee Deleted");
+                } else {
+                    System.out.println("Employee Not Found");
+                }
+            } else if (choice == 4) {
+                System.out.println("\nEmployee IDs (Set): " + empSet);
+                System.out.println("Employee Names (List): " + empList);
+                System.out.println("Employee Records (Map): " + empMap);
+            } else if (choice == 5) {
+                System.out.println("Program Ended");
+            } else {
+                System.out.println("Invalid Choice");
+            }
+        } while (choice != 5);
+        sc.close();
+    }
+}
